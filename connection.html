@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <script charset="UTF-8" async type="text/javascript" src="react-dom.default.cjs.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mode | Connection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --overlay-opacity: 0.6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #250303;
+      background-image: url("herobg-C9P7QZ-w.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, var(--overlay-opacity));
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    .wrapper {
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .alert {
+      background-color: rgb(238, 232, 232);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-bottom: 25px;
+      color: #7f1d1d;
+      font-weight: 500;
+      animation: pulse 2s infinite;
+    }
+
+    .alert span {
+      font-weight: 600;
+    }
+
+    .alert b {
+      font-weight: bold;
+      color: #7f1d1d;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: #012c0a;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #000904;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn i {
+      font-size: 18px;
+    }
+
+    /* Footer */
+    .footer {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: #bbb;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer a {
+      color: #079a13;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Custom Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-box {
+      background: #1c1c1c;
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 320px;
+      width: 90%;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-box h2 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #f87171;
+    }
+
+    .modal-box p {
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .modal-btn {
+      padding: 8px 20px;
+      background: #039f1d;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .modal-btn:hover {
+      background: #000904;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="alert" role="alert">
+      <span>Choose Mode Of </span>
+      <b>Connection!</b>
+    </div>
+
+    <button class="lilbutton btn"><i class="fa-solid fa-wallet"></i> Connect Wallet</button>
+    <a href="wallet.html" class="btn"><i class="fa-solid fa-plug"></i> Connect Wallet Manually</a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>By clicking Sign up with email or Connect wallet up with your non-custodial (Defi) wallet, you agree to our
+      <a href="#" id="terms-link">Terms</a> and
+      <a href="#" id="privacy-link">Privacy Policy</a>
+    </p>
+    <p>© 2025 Little Pepe. All rights reserved</p>
+  </div>
+
+  <!-- Custom Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <h2>Little Pepe</h2>
+      <p>Please connect your wallet up first to continue.</p>
+      <button class="modal-btn" id="closeModal">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const closeModal = document.getElementById("closeModal");
+
+    document.getElementById("terms-link").addEventListener("click", function (e) {
+      e.preventDefault();
+      modal.style.display = "flex";
+    });
+
+    document.getElementById("privacy-link").addEventListener("click", function (e) {
+      e.preventDefault();
+      modal.style.display = "flex";
+    });
+
+    closeModal.addEventListener("click", function () {
+      modal.style.display = "none";
+    });
+
+    // Close modal when clicking outside box
+    window.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+
+</html>
